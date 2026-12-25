@@ -11,6 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Bebas+Neue&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
 
 <!-- Firebase SDK -->
+<script>
+(function(){var E=[];function show(m){E.push(m);var d=document.getElementById('dbg');if(!d){d=document.createElement('pre');d.id='dbg';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;max-height:60%;overflow:auto;z-index:99999;background:#fff;color:#c00;border:3px solid #c00;padding:8px;font-size:12px;white-space:pre-wrap;direction:ltr';document.documentElement.appendChild(d)}d.textContent=E.join('\n')}
+addEventListener('error',function(e){var t=e.target;show(t&&t.src&&t.tagName==='SCRIPT'?'Failed to load: '+t.src:(e.message||'')+' @ line '+e.lineno+':'+e.colno)},true);
+addEventListener('unhandledrejection',function(e){show('Promise: '+(e.reason&&e.reason.message||e.reason))});
+addEventListener('load',function(){setTimeout(function(){var s=document.getElementById('stock');if(s&&s.textContent.trim()==='...')show('Main script did not start')},3000)})})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1317,20 +1323,4 @@ function renderCart() {
 function totals() {
   const sub = cart.reduce((a, i) => a + Number(i.price), 0);
   const w = Number($('cWil') ? $('cWil').value : 0);
-  const mode = document.querySelector('[name=dm]:checked') ? document.querySelector('[name=dm]:checked').value : 'home';
-  const speed = document.querySelector('[name=speed]:checked') ? document.querySelector('[name=speed]:checked').value : 'express';
-  const sh = w ? getDeliveryFee(w, mode, speed) : 0;
-
-  let discount = 0;
-  if (appliedCoupon && sub > 0) {
-    discount = appliedCoupon.type === 'percent' ? Math.round(sub * (appliedCoupon.value / 100)) : Math.min(sub, appliedCoupon.value);
-    $('rowDiscount').classList.remove('hide');
-    $('sDiscount').textContent = `-${fmt(discount)}`;
-  } else {
-    $('rowDiscount').classList.add('hide');
-  }
-  const itemsAfterDiscount = Math.max(0, sub - discount);
-
-  $('sSub').textContent = fmt(sub);
-  $('sShip').textContent = w ? `${fmt(sh)} (${speed.toUpperCase()})` : (currentLang === 'ar' ? 'حدد الولاية' : 'Select Wilaya');
-  $('sTot').textContent = fmt(items
+  const mode = doc
